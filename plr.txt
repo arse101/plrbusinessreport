@@ -1,0 +1,488 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Terminal, 
+  Zap, 
+  ShieldCheck, 
+  TrendingUp, 
+  Globe, 
+  Clock, 
+  Laptop, 
+  Users, 
+  CheckCircle2,
+  ArrowRight,
+  PlayCircle,
+  Copy,
+  Share2,
+  DollarSign,
+  Lock
+} from 'lucide-react';
+
+// --- Custom Hooks ---
+
+const useTypewriter = (words, typingSpeed = 100, deletingSpeed = 50, delay = 2000) => {
+  const [text, setText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [loopNum, setLoopNum] = useState(0);
+
+  useEffect(() => {
+    let timer;
+    const i = loopNum % words.length;
+    const fullText = words[i];
+
+    if (isDeleting) {
+      timer = setTimeout(() => {
+        setText(fullText.substring(0, text.length - 1));
+      }, deletingSpeed);
+    } else {
+      timer = setTimeout(() => {
+        setText(fullText.substring(0, text.length + 1));
+      }, typingSpeed);
+    }
+
+    if (!isDeleting && text === fullText) {
+      timer = setTimeout(() => setIsDeleting(true), delay);
+    } else if (isDeleting && text === '') {
+      setIsDeleting(false);
+      setLoopNum(loopNum + 1);
+    }
+
+    return () => clearTimeout(timer);
+  }, [text, isDeleting, loopNum, words, typingSpeed, deletingSpeed, delay]);
+
+  return text;
+};
+
+const useCountdown = (initialMinutes) => {
+  const [timeLeft, setTimeLeft] = useState(initialMinutes * 60);
+
+  useEffect(() => {
+    if (timeLeft <= 0) return;
+    const timerId = setInterval(() => {
+      setTimeLeft((prev) => prev - 1);
+    }, 1000);
+    return () => clearInterval(timerId);
+  }, [timeLeft]);
+
+  const minutes = Math.floor(timeLeft / 60);
+  const seconds = timeLeft % 60;
+  return { minutes, seconds };
+};
+
+// --- Components ---
+
+const Navbar = () => {
+  return (
+    <nav className="fixed w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-cyan-900/30">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-20">
+          <div className="flex items-center space-x-2">
+            <Terminal className="h-8 w-8 text-cyan-400" />
+            <span className="font-bold text-2xl tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-emerald-400">
+              OP_PLR
+            </span>
+          </div>
+          <div className="hidden md:flex space-x-8">
+            <a href="#how-it-works" className="text-slate-300 hover:text-cyan-400 transition-colors text-sm uppercase tracking-widest font-semibold">The Loophole</a>
+            <a href="#products" className="text-slate-300 hover:text-cyan-400 transition-colors text-sm uppercase tracking-widest font-semibold">The Assets</a>
+            <a href="#proof" className="text-slate-300 hover:text-cyan-400 transition-colors text-sm uppercase tracking-widest font-semibold">Social Proof</a>
+            <a href="#checkout" className="text-slate-300 hover:text-cyan-400 transition-colors text-sm uppercase tracking-widest font-semibold">Deploy Now</a>
+          </div>
+          <a 
+            href="https://bit.ly/plrbusinessreport" 
+            target="_blank" 
+            rel="noreferrer"
+            className="hidden md:inline-flex items-center justify-center px-6 py-2.5 text-sm font-bold text-slate-950 bg-emerald-400 rounded-full hover:bg-emerald-300 hover:shadow-[0_0_20px_rgba(16,185,129,0.5)] transition-all duration-300"
+          >
+            CLAIM POSITION #1
+          </a>
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+// Page 1: Hero Hook
+const Hero = () => {
+  const seoKeywords = ["Side Hustle 2026", "Passive Income Streams", "Turnkey Digital Business", "Alternative Income", "Make Money Online"];
+  const typingText = useTypewriter(seoKeywords);
+  const { minutes, seconds } = useCountdown(14); // 14 mins 59 secs
+
+  return (
+    <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-slate-950">
+      <div className="absolute inset-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-cyan-900/20 via-slate-950 to-slate-950"></div>
+      
+      {/* Grid Pattern Overlay */}
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(6,182,212,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(6,182,212,0.05)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]"></div>
+
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="inline-flex items-center space-x-2 bg-slate-900/80 border border-emerald-500/30 px-4 py-2 rounded-full mb-8 backdrop-blur-sm animate-pulse">
+          <span className="flex h-2.5 w-2.5 bg-emerald-500 rounded-full"></span>
+          <span className="text-emerald-400 text-xs font-bold uppercase tracking-wider">
+            POSITION #1 SPOTS CLOSING IN: {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
+          </span>
+        </div>
+
+        <h1 className="text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          The Ultimate Tech Loophole For <br />
+          <span className="text-cyan-400 block min-h-[1.2em]">{typingText}<span className="animate-pulse">|</span></span>
+        </h1>
+        
+        <p className="mt-4 text-xl text-slate-400 max-w-3xl mx-auto font-medium mb-10 leading-relaxed">
+          Stop trading hours for dollars. Discover the <span className="text-emerald-400">PLR Business Report System</span>—a viral, legally compliant framework to build a work-from-home digital empire. Your $25 recon mission to financial freedom starts here.
+        </p>
+
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a 
+            href="https://bit.ly/plrbusinessreport"
+            target="_blank" 
+            rel="noreferrer"
+            className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-black text-lg rounded-full hover:scale-105 hover:shadow-[0_0_30px_rgba(6,182,212,0.4)] transition-all duration-300 flex items-center justify-center group"
+          >
+            <Zap className="mr-2 h-5 w-5 group-hover:animate-bounce" />
+            ACTIVATE MY $25 BUSINESS
+          </a>
+          <a 
+            href="#how-it-works"
+            className="w-full sm:w-auto px-8 py-4 bg-slate-900 border border-cyan-500/30 text-cyan-400 font-bold text-lg rounded-full hover:bg-slate-800 transition-all duration-300 flex items-center justify-center"
+          >
+            <PlayCircle className="mr-2 h-5 w-5" />
+            SEE THE MATH
+          </a>
+        </div>
+
+        <div className="mt-12 flex items-center justify-center gap-6 text-slate-500 text-sm font-semibold uppercase tracking-wider">
+          <div className="flex items-center"><ShieldCheck className="w-4 h-4 mr-2 text-emerald-500" /> 100% Legal</div>
+          <div className="flex items-center"><Globe className="w-4 h-4 mr-2 text-cyan-500" /> Global Reach</div>
+          <div className="flex items-center"><Laptop className="w-4 h-4 mr-2 text-emerald-500" /> No Coding</div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Page 2: The Problem/Solution Matrix
+const TheTruth = () => {
+  return (
+    <section id="the-truth" className="py-24 bg-slate-900 relative border-t border-slate-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-5xl font-black text-white mb-6">
+            The 9-to-5 Economy is <span className="text-cyan-400">Broken.</span>
+          </h2>
+          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+            Mass layoffs, inflation, and global chaos are wiping out traditional security. You don't need another job; you need a money making opportunity built for 2026.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          {/* Problem Card */}
+          <div className="bg-slate-950 border border-rose-500/20 p-8 rounded-2xl relative overflow-hidden group hover:border-rose-500/50 transition-all">
+            <div className="absolute top-0 left-0 w-1 h-full bg-rose-500"></div>
+            <h3 className="text-2xl font-bold text-slate-200 mb-6 flex items-center">
+              <Clock className="w-6 h-6 mr-3 text-rose-500" />
+              The Time-for-Money Trap
+            </h3>
+            <ul className="space-y-4 text-slate-400">
+              <li className="flex items-start">
+                <span className="text-rose-500 mr-2">✗</span> 
+                Capped income based on hours worked.
+              </li>
+              <li className="flex items-start">
+                <span className="text-rose-500 mr-2">✗</span> 
+                Vulnerable to sudden tech layoffs and AI automation.
+              </li>
+              <li className="flex items-start">
+                <span className="text-rose-500 mr-2">✗</span> 
+                Inflation destroys your purchasing power faster than raises.
+              </li>
+            </ul>
+          </div>
+
+          {/* Solution Card */}
+          <div className="bg-slate-950 border border-emerald-500/20 p-8 rounded-2xl relative overflow-hidden group hover:border-emerald-500/50 transition-all hover:shadow-[0_0_30px_rgba(16,185,129,0.1)]">
+            <div className="absolute top-0 left-0 w-1 h-full bg-emerald-500"></div>
+            <h3 className="text-2xl font-bold text-white mb-6 flex items-center">
+              <TrendingUp className="w-6 h-6 mr-3 text-emerald-400" />
+              The Digital Asset Reality
+            </h3>
+            <ul className="space-y-4 text-slate-300">
+              <li className="flex items-start">
+                <CheckCircle2 className="w-5 h-5 mr-2 text-emerald-400 shrink-0" /> 
+                Unlimited scale: Create passive income streams infinitely.
+              </li>
+              <li className="flex items-start">
+                <CheckCircle2 className="w-5 h-5 mr-2 text-emerald-400 shrink-0" /> 
+                Asset-based wealth: Own the license, keep 100% of the profits.
+              </li>
+              <li className="flex items-start">
+                <CheckCircle2 className="w-5 h-5 mr-2 text-emerald-400 shrink-0" /> 
+                Resilient: Work from home, immune to localized economic crashes.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Page 3: How it Works (The Mechanics)
+const Mechanics = () => {
+  const steps = [
+    {
+      icon: <DollarSign className="w-8 h-8 text-emerald-400" />,
+      title: "1. ACQUIRE LICENSES",
+      desc: "Invest a one-time $25 to purchase 5 high-value Private Label Rights (PLR) Business Reports. This is your digital inventory."
+    },
+    {
+      icon: <Copy className="w-8 h-8 text-cyan-400" />,
+      title: "2. THE 2-MINUTE HACK",
+      desc: "Open Report #1. Swap the seller's email and Payhip link with YOURS. Leave reports #2-5 alone. Save. Your checkout is now live."
+    },
+    {
+      icon: <Share2 className="w-8 h-8 text-indigo-400" />,
+      title: "3. VIRAL DEPLOYMENT",
+      desc: "Share your customized link via TikTok, X, or email. Your buyers become sellers, pushing your payment link down the chain for exponential passive reach."
+    }
+  ];
+
+  return (
+    <section id="how-it-works" className="py-24 bg-slate-950 relative">
+      {/* Cyan Glow Background */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-900/20 rounded-full blur-[120px] pointer-events-none"></div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="text-center mb-20">
+          <h2 className="text-3xl md:text-5xl font-black text-white mb-6 uppercase tracking-tight">
+            The 3-Step <span className="text-cyan-400 bg-cyan-900/30 px-4 py-1 rounded border border-cyan-400/30">Loophole</span> Protocol
+          </h2>
+          <p className="text-xl text-slate-400 font-medium">No tech skills. No product creation. Pure turnkey digital business.</p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {steps.map((step, idx) => (
+            <div key={idx} className="bg-slate-900 p-8 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-2 group">
+              <div className="w-16 h-16 bg-slate-950 rounded-xl flex items-center justify-center mb-6 border border-slate-800 group-hover:border-cyan-500/50 shadow-lg">
+                {step.icon}
+              </div>
+              <h3 className="text-xl font-bold text-white mb-4 tracking-wide">{step.title}</h3>
+              <p className="text-slate-400 leading-relaxed">
+                {step.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+        
+        <div className="mt-16 text-center">
+           <a 
+              href="https://bit.ly/plrbusinessreport"
+              target="_blank" 
+              rel="noreferrer"
+              className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white border-2 border-emerald-400 rounded-full hover:bg-emerald-400/10 transition-colors shadow-[0_0_15px_rgba(16,185,129,0.2)] hover:shadow-[0_0_25px_rgba(16,185,129,0.4)]"
+            >
+              INITIALIZE YOUR SETUP <ArrowRight className="ml-2 w-5 h-5" />
+            </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Page 4: The Products
+const Products = () => {
+  const reports = [
+    "My First Niche Content Site Profits Blueprint",
+    "The New Online Business Owner Learning Bundle",
+    "Pick A Niche Learning Bundle",
+    "Get an Online Business Workshop",
+    "Pick A Business Model Learning Bundle"
+  ];
+
+  return (
+    <section id="products" className="py-24 bg-slate-900 border-y border-slate-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row gap-12 items-center">
+          <div className="md:w-1/2">
+            <h2 className="text-3xl md:text-5xl font-black text-white mb-6">
+              Your <span className="text-emerald-400">Digital Arsenal</span>
+            </h2>
+            <p className="text-lg text-slate-400 mb-8 leading-relaxed">
+              You aren't selling empty promises. You are acquiring the legal resale rights to 5 high-value, professionally crafted business reports. Real tools. Real value. IRS Audit-Proof compliance.
+            </p>
+            <ul className="space-y-4">
+              {reports.map((report, idx) => (
+                <li key={idx} className="flex items-center text-slate-300 font-medium bg-slate-950 p-4 rounded-lg border border-slate-800 hover:border-cyan-500/30 transition-colors">
+                  <span className="flex items-center justify-center w-8 h-8 rounded-full bg-cyan-900/30 text-cyan-400 font-bold mr-4 shrink-0">
+                    {idx + 1}
+                  </span>
+                  {report}
+                </li>
+              ))}
+            </ul>
+          </div>
+          
+          <div className="md:w-1/2 relative">
+             <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 blur-3xl rounded-full"></div>
+             <div className="relative bg-slate-950 border border-slate-800 p-8 rounded-3xl shadow-2xl">
+               <div className="text-center">
+                 <Lock className="w-12 h-12 text-emerald-400 mx-auto mb-4" />
+                 <h3 className="text-2xl font-bold text-white mb-2">100% Legal Resale Rights</h3>
+                 <p className="text-slate-400 mb-6">Fully compliant with global eCommerce laws. You own the license to rebrand and resell.</p>
+                 <div className="text-5xl font-black text-cyan-400 mb-2">$5</div>
+                 <div className="text-sm text-slate-500 uppercase tracking-widest font-bold mb-8">Per License (Total $25)</div>
+                 <a 
+                  href="https://bit.ly/plrbusinessreport"
+                  target="_blank" 
+                  rel="noreferrer"
+                  className="w-full block py-4 bg-white text-slate-950 font-bold rounded-xl hover:bg-slate-200 transition-colors"
+                 >
+                   CLAIM YOUR LICENSES
+                 </a>
+               </div>
+             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Page 5: Audience & Social Proof
+const AudienceProof = () => {
+  const testimonials = [
+    { name: "Lisa M.", role: "Former Tech Worker", quote: "After a tech layoff, I was lost. The PLR system gave me hope. I started with $25 and saw consistent alternative income within 90 days. It’s a real business." },
+    { name: "Carlos", role: "College Student", quote: "Tuition was piling up. This PLR business felt like hiring a coach for $5. I posted on a student forum and made back my investment in days." },
+    { name: "James T.", role: "Entrepreneur", quote: "Wildfires destroyed my physical store. With PLR, I started over with just a laptop. The ultimate side hustle for 2026." }
+  ];
+
+  return (
+    <section id="proof" className="py-24 bg-slate-950">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-5xl font-black text-white mb-4">
+            Built For The <span className="text-cyan-400">Ambitious</span>
+          </h2>
+          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+            Whether you are a displaced worker, a hungry student, or an aspiring creator looking for passive income streams, the blueprint is proven.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6 mb-16">
+          {testimonials.map((test, idx) => (
+            <div key={idx} className="bg-slate-900 p-8 rounded-2xl border border-slate-800 relative group">
+               <div className="absolute top-4 right-4 text-cyan-900 opacity-50 group-hover:opacity-100 transition-opacity text-6xl font-serif">"</div>
+               <p className="text-slate-300 italic mb-6 relative z-10 leading-relaxed">"{test.quote}"</p>
+               <div className="flex items-center">
+                 <div className="w-10 h-10 bg-gradient-to-br from-emerald-400 to-cyan-500 rounded-full flex items-center justify-center text-slate-950 font-bold text-lg">
+                   {test.name[0]}
+                 </div>
+                 <div className="ml-4">
+                   <div className="text-white font-bold">{test.name}</div>
+                   <div className="text-emerald-400 text-sm">{test.role}</div>
+                 </div>
+               </div>
+            </div>
+          ))}
+        </div>
+        
+        {/* Target Audience Tags */}
+        <div className="flex flex-wrap justify-center gap-3">
+          {["Content Creators", "Stay-at-Home Parents", "Tech Layoff Survivors", "College Students", "Side Hustlers"].map((tag, i) => (
+            <span key={i} className="px-4 py-2 bg-slate-900 border border-slate-800 text-cyan-400 text-sm font-semibold rounded-full">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Page 6: Checkout & Footer
+const Checkout = () => {
+  return (
+    <section id="checkout" className="pt-24 pb-12 bg-slate-900 relative border-t border-slate-800">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        
+        <div className="inline-flex items-center space-x-2 bg-emerald-500/10 border border-emerald-500/30 px-4 py-2 rounded-full mb-8">
+          <ShieldCheck className="w-5 h-5 text-emerald-400" />
+          <span className="text-emerald-400 font-bold uppercase tracking-wider text-sm">30-Day Money-Back Guarantee</span>
+        </div>
+
+        <h2 className="text-4xl md:text-6xl font-black text-white mb-6 uppercase tracking-tight">
+          Your Financial <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">Recon Mission</span>
+        </h2>
+        <p className="text-xl text-slate-400 mb-12 max-w-2xl mx-auto">
+          Hesitation is the enemy of opportunity. 8,422+ people have already deployed their PLR assets. Claim your Position #1 spot before the window closes.
+        </p>
+
+        <div className="bg-slate-950 p-8 md:p-12 rounded-3xl border border-cyan-500/30 shadow-[0_0_50px_rgba(6,182,212,0.1)] mb-16">
+          <div className="flex flex-col md:flex-row justify-between items-center mb-8 pb-8 border-b border-slate-800">
+            <div className="text-left mb-6 md:mb-0">
+              <h3 className="text-2xl font-bold text-white mb-2">The Complete PLR Starter Kit</h3>
+              <p className="text-slate-400">5 Licensed Reports + Resale Rights</p>
+            </div>
+            <div className="text-right">
+              <div className="text-5xl font-black text-emerald-400">$25</div>
+              <div className="text-sm text-slate-500 font-bold uppercase tracking-widest mt-1">One-Time Investment</div>
+            </div>
+          </div>
+          
+          <a 
+            href="https://bit.ly/plrbusinessreport"
+            target="_blank" 
+            rel="noreferrer"
+            className="w-full block py-5 bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-black text-xl rounded-xl hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] transition-all duration-300"
+          >
+            ORDER ALL 5 REPORTS NOW
+          </a>
+          <p className="mt-4 text-xs text-slate-500">Secure checkout via verified vendors (PayPal/Payhip supported).</p>
+        </div>
+
+        {/* Footer & SEO Backlinks section */}
+        <footer className="border-t border-slate-800 pt-12 mt-12 text-left grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <div className="flex items-center space-x-2 mb-4">
+              <Terminal className="h-6 w-6 text-cyan-400" />
+              <span className="font-bold text-xl text-white">OP_PLR</span>
+            </div>
+            <p className="text-slate-500 text-sm">
+              The ultimate turnkey digital business framework. Stop trading time for money.
+            </p>
+          </div>
+          <div>
+            <h4 className="text-white font-bold mb-4 uppercase text-sm tracking-widest">Trending Searches</h4>
+            <ul className="space-y-2 text-sm text-slate-500">
+              <li><a href="#" className="hover:text-cyan-400 transition-colors">Alternative Income 2026</a></li>
+              <li><a href="#" className="hover:text-cyan-400 transition-colors">Passive Income Streams</a></li>
+              <li><a href="#" className="hover:text-cyan-400 transition-colors">Work From Home Setup</a></li>
+              <li><a href="#" className="hover:text-cyan-400 transition-colors">Make Money Online Legal</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="text-white font-bold mb-4 uppercase text-sm tracking-widest">Legal & Disclaimers</h4>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              *Results are not typical and depend on individual effort. Income projections are for illustrative purposes. We recommend consulting a legal/tax professional. 100% legal digital resale business model utilizing Private Label Rights.
+            </p>
+          </div>
+        </footer>
+      </div>
+    </section>
+  );
+};
+
+export default function App() {
+  return (
+    <div className="min-h-screen bg-slate-950 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 scroll-smooth">
+      <Navbar />
+      <main>
+        <Hero />
+        <TheTruth />
+        <Mechanics />
+        <Products />
+        <AudienceProof />
+        <Checkout />
+      </main>
+    </div>
+  );
+}
